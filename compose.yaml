@@ -1,34 +1,44 @@
-version: '3.8'
-
 services:
   ollama:
     image: ollama/ollama:latest
     container_name: capstone_ollama
-    ports:
-      - "11434:11434"
     volumes:
       - ollama_data:/root/.ollama
+    networks:
+      - backend_net
     restart: unless-stopped
 
   open-webui:
     image: ghcr.io/open-webui/open-webui:main
     container_name: capstone_open_webui
     ports:
-      - "3000:8080"
+      - "127.0.0.1:3000:8080"
     environment:
       - OLLAMA_BASE_URL=http://ollama:11434
     depends_on:
       - ollama
+    networks:
+      - frontend_net
+      - backend_net
     restart: unless-stopped
 
   jupyterlab:
     image: jupyter/datascience-notebook:latest
     container_name: capstone_jupyter
     ports:
-      - "8888:8888"
+      - "127.0.0.1:8888:8888"
     volumes:
-      - ./docs:/home/jovyan/work
+      - ./docs:/home/jovyan/work:ro
+    networks:
+      - backend_net
     restart: unless-stopped
+
+networks:
+  frontend_net:
+    driver: bridge
+  backend_net:
+    driver: bridge
+    internal: true
 
 volumes:
   ollama_data:
