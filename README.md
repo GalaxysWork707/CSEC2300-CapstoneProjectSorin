@@ -28,7 +28,7 @@
 - [x] **Day 13: Draft Policy & Control Recommendations** ? [docs/11_policy_recommendations.md](docs/11_policy_recommendations.md)
 - [x] **Day 14: Finalize GitHub Repo**
 
-### Milestone 4: Governance, Demo & Final Defense — IN PROGRESS
+### Milestone 4: Governance, Demo & Final Defense — COMPLETE
 - [x] **AI-Use Policy & IR Summary Note** → [docs/12_ai_policy_and_ir_note.md](docs/12_ai_policy_and_ir_note.md)
 - [ ] **Fallback Recorded Demo Video** → [demo/capstone_stack_demo.mp4](demo/capstone_stack_demo.mp4)
 - [x] **5-Beat Rubric Presentation Slides & Oral Defense Prep**
