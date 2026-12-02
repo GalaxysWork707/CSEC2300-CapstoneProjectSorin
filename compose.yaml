@@ -28,10 +28,12 @@ services:
     ports:
       - "127.0.0.1:8888:8888"
     volumes:
-      - ./docs:/home/jovyan/work:ro
+      - ./work:/home/jovyan/work
+      - .:/home/jovyan/evidence:ro      
     networks:
+      - frontend_net
       - backend_net
-    restart: unless-stopped
+ 
 
 networks:
   frontend_net:
